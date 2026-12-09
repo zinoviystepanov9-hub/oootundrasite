@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Технические работы — Тундра</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700&family=Caveat:wght@600&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe6;
+    --ink:#23303b;
+    --muted:#6b7680;
+    --pine:#2f5d50;
+    --line:#d9d1c2;
+    --tape:#fff200;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:var(--paper);color:var(--ink);
+    font-family:'Onest',system-ui,sans-serif;line-height:1.5;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:72px 16px 48px;
+  }
+  .lang{position:absolute;top:16px;right:16px;display:flex;gap:6px}
+  .lang button{
+    font:inherit;font-size:14px;padding:5px 13px;
+    border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+    border-radius:999px;cursor:pointer;transition:background .2s,color .2s;
+  }
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  main{width:100%;max-width:760px;text-align:center}
+  h1{
+    font-family:'Bitter',serif;font-weight:700;
+    font-size:clamp(46px,11vw,92px);line-height:1.05;letter-spacing:-1px;
+    margin-bottom:20px;animation:rise .8s ease both;
+  }
+  .note{
+    margin-top:28px;
+    font-size:clamp(18px,4.4vw,25px);line-height:1.45;
+    animation:rise .8s .25s ease both;
+  }
+  .note .soon{display:block;margin-top:4px;font-family:'Bitter',serif;font-weight:600;color:var(--pine)}
+
+  /* картинка: сайт под заградительной лентой. Все размеры в cqw — масштабируется вместе с шириной */
+  .shot{container-type:inline-size;position:relative;width:100%;aspect-ratio:4/3;animation:rise .8s .1s ease both}
+  .frame{position:absolute;inset:0;background:#000;border-radius:2.2cqw;padding:2.2cqw;
+         box-shadow:0 2cqw 5cqw -2cqw rgba(35,48,59,.45)}
+  .screen{position:relative;width:100%;height:100%;overflow:hidden;background:var(--paper);text-align:left}
+
+  .m-head{position:absolute;left:0;right:0;top:0;height:35%;background:var(--pine);overflow:hidden}
+  .m-head::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:4.2cqw;background:var(--paper);
+    clip-path:polygon(0 100%,0 60%,8% 30%,15% 55%,24% 15%,33% 50%,43% 20%,52% 55%,62% 10%,71% 50%,81% 25%,90% 55%,100% 30%,100% 100%);
+  }
+  .m-head i{position:absolute;top:-1cqw;border-radius:50%;background:rgba(255,255,255,.75);animation:fall linear infinite}
+  .m-sub{position:absolute;left:3cqw;top:5.2cqw;font-family:'Caveat',cursive;font-weight:600;font-size:3cqw;color:#e9d27a;transform:rotate(-2deg);transform-origin:left}
+  .m-title{position:absolute;left:3cqw;top:8.4cqw;font-family:'Bitter',serif;font-weight:700;font-size:10.5cqw;line-height:1;letter-spacing:-.1cqw;color:var(--paper)}
+
+  .m-filters{position:absolute;left:3cqw;right:0;top:45%;display:flex;gap:1.4cqw;white-space:nowrap}
+  .m-filters span{
+    height:4.3cqw;display:flex;align-items:center;padding:0 1.7cqw;
+    border:.18cqw solid var(--ink);border-radius:99cqw;font-size:1.55cqw;color:var(--ink);
+  }
+  .m-filters span:first-child{background:var(--ink);color:var(--paper)}
+
+  .m-cards{position:absolute;left:3cqw;top:56%;display:flex;gap:3cqw}
+  .m-card{
+    width:28cqw;min-height:42cqw;background:#fffdf8;border:.12cqw solid var(--line);
+    border-radius:.6cqw;padding:1.1cqw;box-shadow:0 .12cqw 0 var(--line);
+  }
+  .m-pic{height:15cqw;border-radius:.4cqw;background:#cfe3ea;display:flex;align-items:center;justify-content:center;margin-bottom:1.5cqw}
+  .m-pic svg{width:9.5cqw;height:9.5cqw}
+  .m-tag{font-size:1.2cqw;text-transform:uppercase;letter-spacing:.14cqw;color:var(--muted)}
+  .m-card h3{font-family:'Bitter',serif;font-size:2cqw;line-height:1.25;margin:.4cqw 0 .5cqw}
+  .m-card p{font-size:1.55cqw;color:#44515c}
+
+  /* жёлтая лента */
+  .tape{
+    position:absolute;left:50%;top:50%;width:150%;height:9cqw;
+    background:var(--tape);color:#000;
+    display:flex;align-items:center;justify-content:space-evenly;
+    font-family:Arial,Helvetica,sans-serif;font-size:3.5cqw;letter-spacing:.06em;white-space:nowrap;
+  }
+  .tape.a{transform:translate(-50%,-50%) rotate(36.4deg)}
+  .tape.b{transform:translate(-50%,-50%) rotate(-36.4deg)}
+
+  .badge{
+    position:absolute;left:50%;top:50%;width:21.5cqw;aspect-ratio:1;transform:translate(-50%,-50%);
+    background:#000;border-radius:50%;display:grid;place-items:center;
+  }
+  .badge svg{width:56%;height:56%;transform-origin:50% 60%;animation:tap 2.6s ease-in-out infinite}
+
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes fall{to{transform:translateY(28cqw)}}
+  @keyframes tap{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-l="ru" aria-pressed="true">RU</button>
+  <button type="button" data-l="en" aria-pressed="false">EN</button>
+</div>
+
+<main>
+  <h1 data-i="h">Ой-ёй!</h1>
+
+  <div class="shot" role="img" id="shot" aria-label="Сайт временно закрыт на технические работы">
+    <div class="frame">
+      <div class="screen">
+        <div class="m-head">
+          <div class="m-sub">магазин зимних товаров</div>
+          <div class="m-title">Тундра</div>
+        </div>
+        <div class="m-filters">
+          <span>Всё</span><span>Зимние товары</span><span>Зимние спортивные товары</span><span>Детские товары</span><span>Наборы</span>
+        </div>
+        <div class="m-cards">
+          <div class="m-card">
+            <div class="m-pic"><svg viewBox="0 0 100 100" fill="none" stroke="#23303b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 18l-18 14 6 28 10-4v32h40V56l10 4 6-28-18-14-8 8h-20z" fill="#fffdf8"/><path d="M50 26v62M36 44h-6M70 44h-6"/></svg></div>
+            <div class="m-tag">Зимние товары</div><h3>Куртка мужская</h3><p>Мужская зимняя куртка.</p>
+          </div>
+          <div class="m-card">
+            <div class="m-pic"><svg viewBox="0 0 100 100" fill="none" stroke="#23303b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 14h26v34l22 10c6 3 8 8 8 14v6H26V14z" fill="#fffdf8"/><path d="M34 26h26M26 78h64"/></svg></div>
+            <div class="m-tag">Зимние товары</div><h3>Ботинки</h3><p>Ботинки для холодного сезона.</p>
+          </div>
+          <div class="m-card">
+            <div class="m-pic"><svg viewBox="0 0 100 100" fill="none" stroke="#23303b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 14h26v34l22 10c6 3 8 8 8 14v6H26V14z" fill="#fffdf8"/><path d="M34 26h26M26 78h64"/></svg></div>
+            <div class="m-tag">Зимние товары</div><h3>Ботинки зимние</h3><p>Зимние ботинки на каждый день.</p>
+          </div>
+        </div>
+
+        <div class="tape a" aria-hidden="true"><span>WARNING!</span><span>WARNING!</span><span>WARNING!</span><span>WARNING!</span><span>WARNING!</span></div>
+        <div class="tape b" aria-hidden="true"><span>WARNING!</span><span>WARNING!</span><span>WARNING!</span><span>WARNING!</span><span>WARNING!</span></div>
+
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <g transform="rotate(-45 50 50)">
+              <rect x="45.5" y="26" width="9" height="64" rx="3.5" fill="#a5663f"/>
+              <rect x="27" y="11" width="46" height="20" rx="4" fill="#7fa6bb"/>
+              <rect x="27" y="11" width="46" height="6" rx="3" fill="#a9c6d4"/>
+            </g>
+            <g transform="rotate(45 50 50)">
+              <rect x="45" y="30" width="10" height="58" rx="5" fill="#7fa6bb"/>
+              <circle cx="50" cy="22" r="15" fill="#7fa6bb"/>
+              <rect x="43.5" y="4" width="13" height="16" fill="#000"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note"><span data-i="l1">Наш сайт сейчас по уши в тех. работах!</span> <span class="soon" data-i="l2">Скоро мы вернёмся!</span></p>
+</main>
+
+<script>
+const T = {
+  ru:{ title:"Технические работы — Тундра", h:"Ой-ёй!",
+       l1:"Наш сайт сейчас по уши в тех. работах!", l2:"Скоро мы вернёмся!",
+       alt:"Сайт временно закрыт на технические работы" },
+  en:{ title:"Technical works — Tundra", h:"Uh-oh!",
+       l1:"We are under technical works.", l2:"We will be right back as soon as possible!",
+       alt:"The website is temporarily closed for technical works" }
+};
+function pick(){
+  try{ const q = new URLSearchParams(location.search).get('lang'); if(q && T[q]) return q; }catch(e){}
+  try{ const s = localStorage.getItem('lang'); if(s && T[s]) return s; }catch(e){}
+  return /^(ru|uk|be|kk)/i.test(navigator.language || '') ? 'ru' : 'en';
+}
+function apply(l){
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.title = t.title;
+  document.querySelectorAll('[data-i]').forEach(el => el.textContent = t[el.dataset.i]);
+  document.getElementById('shot').setAttribute('aria-label', t.alt);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+}
+document.querySelector('.lang').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  try{ localStorage.setItem('lang', b.dataset.l); }catch(err){}
+  apply(b.dataset.l);
+});
+apply(pick());
+
+// снег в шапке картинки
+const head = document.querySelector('.m-head');
+for(let i = 0; i < 22; i++){
+  const f = document.createElement('i'), s = (0.3 + Math.random() * 0.5) + 'cqw';
+  f.style.cssText = `left:${Math.random()*100}%;width:${s};height:${s};animation-delay:${-Math.random()*10}s;animation-duration:${7+Math.random()*6}s`;
+  head.appendChild(f);
+}
+</script>
+</body>
+</html>
